@@ -1,1 +1,0 @@
-Here are some tips and tricks for future developers of acoustic warfare. 
