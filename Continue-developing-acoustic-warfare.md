@@ -56,6 +56,9 @@ typedef struct __attribute__((__packed__)) _msg {
 
 ### `geometry/`
 
+# Sampling
+If you need to edit the sampling of audio data, continue the development from the [FPGA-sampling](https://github.com/acoustic-warfare/FPGA-sampling) repo.
+
 
 
 
