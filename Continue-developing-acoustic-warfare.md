@@ -27,10 +27,10 @@ Multi-fpga source triangulation and WARA PS-communication and rendering of locat
 
 If you are running the Docker container all configurations to the audio hardware for your computer should be set up. If issues arise where no sound plays or the audio sounds like a robot, you might need to adjust the `daemon.conf` and/or replacing your `etc/pulse/daemon.conf` with settings supporting your machine. `default-sample-rate = 48828` should always set as this is the sampling frequency of the arrays.
 
-### `awcu/`
+### `aw_control_unit/`
 Acoustic Warfare Control Unit.
 
-### `awpu/`
+### `aw_processing_unit/`
 Acoustic Warfare Processing Unit.
 
 ### `dsp/`
