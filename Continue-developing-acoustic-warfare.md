@@ -17,19 +17,39 @@ Here are some tips and tricks for future developers of acoustic warfare.
 
 ## Src subdirectories
 
-### `WaraPS/` - MQTT API for control and sensor output 
+### `WaraPS/`
+MQTT API for control and sensor output. 
 
 ### `algorithms/`
 
 ### `audio/`
 
-### `awcu/` - Acoustic Warfare Control Unit
+### `awcu/`
+Acoustic Warfare Control Unit.
 
-### `awpu/` - Acoustic Warfare Processing Unit
+### `awpu/`
+Acoustic Warfare Processing Unit.
 
-### `dsp/` - Digital Signal Processing
+### `dsp/`
+Digital Signal Processing.
 
 ### `fpga/` 
+The fpga subdirectory contains all communication with the arrays and its incoming data.
+
+`receiver.cpp` sets and binds a port for the incoming UPD packets. It's important that the port nr sent from the FPGA is identical to what is bound in the receiver. The port nr from the FPGA depends on the set ID of it. Read more about how to set the ID in the [FPGA-sampling](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual#connecting-the-hardware) repo, in short: IDs 0-3 corresponds to port 21875-78. `receiver.cpp` also handles the continuous receiving of messages (UDP packets) and sets them into a `message` struct, consisting of all data received:
+```cpp
+typedef struct __attribute__((__packed__)) _msg {
+    uint16_t frequency;
+    uint8_t n_arrays;
+    uint8_t version;
+    uint32_t counter;
+    int32_t stream[MAX_N_SENSORS];
+} message;
+```
+
+`pipeline.cpp` sets up and manages the connection with the FPGA. It makes sure that data is continuously read and written into a ring buffer stream. It has control functions like `barrier()` for you to use to make sure to only read from the pipeline when new data has been added. The reading and writing incoming data to the ring buffer is done in a thread. 
+
+`streams.hpp` is the ring buffer manager. 
 
 ### `geometry/`
 
