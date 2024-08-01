@@ -17,8 +17,8 @@ Here are some tips and tricks for future developers of acoustic warfare.
 
 ## Src subdirectories
 
-### `WaraPS/`
-MQTT API for control and sensor output. 
+### `target_handler/`
+Multi-fpga source triangulation and WARA PS-communication and rendering of located position.
 
 ### `algorithms/`
 
