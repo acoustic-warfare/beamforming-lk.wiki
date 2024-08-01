@@ -9,7 +9,7 @@ git clone https://github.com/acoustic-warfare/beamforming-lk.git
 ```
 
 ## Docker
-Download docker using the [apt-repository](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository). 
+Download Docker using the [apt-repository](https://docs.docker.com/engine/install/ubuntu/#install-using-the-repository). 
 
 ## Files
 For running with FPGAs and arrays live, `bitstream` file and `ps.elf` from [FPGA-sampling releases](https://github.com/acoustic-warfare/FPGA-sampling/releases) need to be downloaded and placed into `boot/tftp`. 
@@ -42,7 +42,7 @@ Configurations may need to be done for realtime audio playing in the `src/audio/
 
 # Building and Running prerequisites - Docker container
 ## Automatic
-By running the script `start.h` the prerequisites and docker container are set up, built and run automatically.
+By running the script `start.h` the prerequisites and Docker container are set up, built and run automatically.
 
     ./start.sh
 
@@ -61,9 +61,42 @@ The project may also be compiled and executed inside a Docker environment manual
 ### Local 
 If not wanting to use a Docker container, all prerequisites need to be fetched and downloaded manually. A hint of which packages and repos need to be installed can be seen in the [Dockerfile](https://github.com/acoustic-warfare/beamforming-lk/blob/main/Dockerfile).
 
-# Building and running the project
+# Building the project
+Create the required build directory
+
+    mkdir build
+
+Change directory to `build/`
+
+    cd build
+
+Generate the Makefile
+
+    cmake ..
+
+Build the program
+
+    make
+
+# Running the project
 
 # Usage
+## Offline usage 
+You may want to test the system without an FPGA and arrays connected, look at the
+`udp/` directory's README.md for further information. The recommended method is described under the [UDP-Replaying](https://github.com/acoustic-warfare/beamforming-lk/blob/main/udp/README.md#udp-replaying) section. 
+
+## Booting the FPGA to run with arrays (realtime)
+A simple TFTP boot server is given in the directory `boot/`. This must be built manually. See [`boot/README.md`](https://github.com/acoustic-warfare/beamforming-lk/tree/main/boot) for more information. 
+
+Set up the hardware according to the [User Manual](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual#connecting-the-hardware). 
+
+Once the boot Docker container (for boot) is running, turn on the FPGAs and the beamforming program should proceed.
+
+## Documentation
+You may see a structural documentation of the project by building the `Doxygen`
+page which will generate a documentation page at `doc/html/index.html`
+
+    make doc
 
 # Testing
 
