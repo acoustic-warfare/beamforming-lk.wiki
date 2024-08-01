@@ -23,6 +23,9 @@ MQTT API for control and sensor output.
 ### `algorithms/`
 
 ### `audio/`
+`audio_wrapper.cpp` manages real time audio playing as well as MP3 and Wav recording. With Port Audio and the `audioCallback()` function reads the incoming audio data from the pipeline and writes it output buffers where Pulse Audio (and ALSA) plays the sound on your computer. The second output buffer is used by the MP3 and Wav file encoders to fill them. 
+
+If you are running the Docker container all configurations to the audio hardware for your computer should be set up. If issues arise where no sound plays or the audio sounds like a robot, you might need to adjust the `daemon.conf` and/or replacing your `etc/pulse/daemon.conf` with settings supporting your machine. `default-sample-rate = 48828` should always set as this is the sampling frequency of the arrays.
 
 ### `awcu/`
 Acoustic Warfare Control Unit.
