@@ -4,6 +4,10 @@ Here are some tips good sources!
 ### Swap space
 Having issues with your machine crashing? Consider increasing the swap space: [Increase swap space](https://askubuntu.com/questions/178712/how-to-increase-swap-space).
 
+### Wifi + ethernet = :heart:
+Want to be able to google while running with arrays or udpreplay? Check [mysteriousmonkey29](https://ubuntuforums.org/showthread.php?t=2452472).
+
+
 # Audio
 #### PA
 [Port Audio documentation](https://files.portaudio.com/docs/v19-doxydocs/index.html)
@@ -34,4 +38,4 @@ Expression 'GetExactSampleRate( hwParams, &defaultSr )' failed in 'src/hostapi/a
 connect(2) call to /dev/shm/jack-1000/default/jack_0 failed (err=No such file or directory)
 attempt to connect to server failed
 ```
-Is normal and does not disturb the performance. It concerns devices not in use and can be configured away if wanted.
+Is normal and does not disturb the performance. It mostly concerns devices not in use for this project and can be configured away if wanted.
