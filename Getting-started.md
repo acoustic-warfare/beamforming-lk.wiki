@@ -92,7 +92,7 @@ Set up the hardware according to the [User Manual](https://github.com/acoustic-w
 
 Once the boot Docker container (for boot) is running, turn on the FPGAs and the beamforming program should proceed.
 
-## Documentation
+# Documentation
 You may see a structural documentation of the project by building the `Doxygen`
 page which will generate a documentation page at `doc/html/index.html`
 
