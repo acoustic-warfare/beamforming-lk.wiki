@@ -17,6 +17,8 @@ Add an environment file with the WaraPS credentials (MQTT_USERNAME + MQTT_PASSWO
 
 The audio processing and heatmap representation is able to run even without these credentials. 
 
+If relevant, continue reading about [WaraPS integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration).
+
 # Directory structure
 * `boot/`: Contains boot-related files for booting the FPGAs, including Docker configurations and TFTP files.
 * `CMakeFiles/`: Auto-generated files by CMake.
