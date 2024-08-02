@@ -1,5 +1,7 @@
 Here are some tips and tricks for future developers of acoustic warfare. 
 
+# Extra set up
+
 # Directory structure
 * `boot/`: Contains boot-related files for booting the FPGAs, including Docker configurations and TFTP files.
 * `CMakeFiles/`: Auto-generated files by CMake.
