@@ -2,11 +2,6 @@ Here are some tips and tricks for future developers of acoustic warfare.
 
 # Extra set up
 
-# WaraPS
-Add an environment file with the WaraPS credentials (MQTT_USERNAME + MQTT_PASSWORD), which is needed for `aw_control_unit` to create a connection to the API. 
-
-The audio processing and heatmap representation is able to run even without these credentials. 
-
 # Offline usage
 As mentioned in the [getting started](https://github.com/acoustic-warfare/beamforming-lk/wiki/Getting-started) page, you may not always want to run live with arrays and FPGAs connected, since it can be a hassle to set up. Instead .pcap files can be recorded with the help of [Wireshark](https://www.cherryservers.com/blog/install-wireshark-ubuntu) and replayed with [udpreplay](https://github.com/acoustic-warfare/beamforming-lk/blob/main/udp/README.md#udp-replaying). Meaning, record once with FPGA and array, replay thousands.
 
@@ -16,6 +11,11 @@ Set your wired settings with the IPv4 address 10.0.0.1, netmask 255.255.255.0 an
 <img src="https://github.com/user-attachments/assets/5533fd7f-2631-4e08-8624-a2d5cd5fa624"  width="40%" height="30%">
 
 Start the program as normal in one terminal window, in another start udpreplay and watch the magic unfold!
+
+# WaraPS
+Add an environment file with the WaraPS credentials (MQTT_USERNAME + MQTT_PASSWORD), which is needed for `aw_control_unit` to create a connection to the API. 
+
+The audio processing and heatmap representation is able to run even without these credentials. 
 
 # Directory structure
 * `boot/`: Contains boot-related files for booting the FPGAs, including Docker configurations and TFTP files.
