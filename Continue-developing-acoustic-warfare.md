@@ -36,9 +36,6 @@ If relevant, continue reading about [WaraPS integration](https://github.com/acou
 
 ## Src subdirectories
 
-### `target_handler/`
-Multi-fpga source triangulation and WARA PS-communication and rendering of located position.
-
 ### `algorithms/`
 
 ### `audio/`
@@ -78,6 +75,10 @@ typedef struct __attribute__((__packed__)) _msg {
 `streams.hpp` is the ring buffer manager. 
 
 ### `geometry/`
+The `geometry` sub directory contains utilities regarding manipulation of coordinates and arrays. It also contains a Kalman filter to predict the state.
+
+### `target_handler/`
+Multi-fpga source triangulation and WARA PS-communication and rendering of located position.
 
 # Sampling
 If you need to edit the sampling of audio data, continue the development from the [FPGA-sampling](https://github.com/acoustic-warfare/FPGA-sampling) repo.
