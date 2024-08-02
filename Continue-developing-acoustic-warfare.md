@@ -3,7 +3,7 @@ Here are some tips and tricks for future developers of acoustic warfare.
 # Extra set up
 
 # Offline usage
-As mentioned in the [getting started](https://github.com/acoustic-warfare/beamforming-lk/wiki/Getting-started) page, you may not always want to run live with arrays and FPGAs connected, since it can be a hassle to set up. Instead .pcap files can be recorded with the help of [Wireshark](https://www.cherryservers.com/blog/install-wireshark-ubuntu) and replayed with [udpreplay](https://github.com/acoustic-warfare/beamforming-lk/blob/main/udp/README.md#udp-replaying).
+As mentioned in the [getting started](https://github.com/acoustic-warfare/beamforming-lk/wiki/Getting-started) page, you may not always want to run live with arrays and FPGAs connected, since it can be a hassle to set up. Instead .pcap files can be recorded with the help of [Wireshark](https://www.cherryservers.com/blog/install-wireshark-ubuntu) and replayed with [udpreplay](https://github.com/acoustic-warfare/beamforming-lk/blob/main/udp/README.md#udp-replaying). Meaning, record once with FPGA and array, replay thousands.
 
 Connect an ethernet cable from your computer to "itself". Hopefully you are using a docking station (docka): set one end of the cable directly in your computer and the other in the docking station.
 Set your wired settings with the IPv4 address 10.0.0.1, netmask 255.255.255.0 and gateway 192.168.1.2.
