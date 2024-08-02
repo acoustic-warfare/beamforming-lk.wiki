@@ -42,7 +42,9 @@ If you are running the Docker container all configurations to the audio hardware
 ### `aw_control_unit/`
 Acoustic Warfare Control Unit.
 
-The control unit is the bridge, controller, of the audio processing (more described under aw_processing_unit) and the WaraPS/GPS system.
+The control unit is the bridge, controller, of the audio processing (more described under aw_processing_unit) and the WaraPS/GPS system. It creates a WaraPS client and connects a GPS to enable data publishing, which occurs in its own thread. It also creates and starts processing units which begin the data gathering and audio processing, as well as begin audio recording for the sound player.
+
+It continues running until 'q' is pressed on the drawn heatmap.  
 
 ### `aw_processing_unit/`
 Acoustic Warfare Processing Unit.
