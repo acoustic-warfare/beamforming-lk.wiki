@@ -43,10 +43,15 @@ Optionally, the AWCU supports WARA PS MQTT Integration, see [the wiki page](http
 ### `aw_processing_unit/`
 Acoustic Warfare Processing Unit.
 
+An AWPU is the manager of receiving data from the arrays and each worker connected to digital signal processing tasks, such as MIMO and Gradient Ascent. It sets up antennas and real-time audio playback and recording.
+
+The AWPU also sets up visual heatmaps representing the processed audio data.
+
+`aw_processing_unit.cpp` also controls antenna calibration, which means the audio data gets compensations to even it out based on power levels. Remember that the correction is only valid for what is in the buffers this is not an absolute measure and should be used accordingly.
 
 ### `dsp/`
 
-The subdirectory dsp contains the classes and methods that beamform. MIMO for example, sweeps across different angles and beamforms in that direction. The subdirectory also contains algorithms that aim to find local peaks like PSO and gradient_ascend. To understand how the beamforming works we recommend you read the 2023 report which explains the physics and inner workings of the array very well. 
+The subdirectory dsp contains the classes and methods that beamform. MIMO for example, sweeps across different angles and beamforms in that direction. The subdirectory also contains algorithms that aim to find local peaks like PSO and gradient_ascend. 
 
 There are two main goals with the filters used right now, one is to delay the signal with as high definition as possible and the other is to try to isolate the frequencies of interest. The delay filters are windowed sinc fractional delay filters which can be read about here https://www.dsprelated.com/showarticle/1327.php . The filters are designed to be used in real time, which limits how computationally expensive they can be. One thing to keep in mind regarding the filters is that the phase of the signals are what is making beamforming possible, therefore our implementation only includes FIR filters as of now to ensure linear phase. See the page Future developments, issues for ideas to further develop the DSP.
 
