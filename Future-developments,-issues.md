@@ -3,10 +3,12 @@ Here are things that may need further development.
 # AW Control Unit
 As of writing, the triangulation is not particularly good :chart_with_downwards_trend:. The same algorithm that is used in the `TargetHandler` has been replicated in the [math toolbox](https://github.com/acoustic-warfare/beamforming-lk/blob/main/math_toolbox/triangulate_track.py). To use this, set the `debugLogging_` member variable to `true` while running the target handler, this will generate a human readable file to use in python and easily visualize the tracking via matploblib.
 
-Experiment with parameters such as track drop time and target acquiring sensitivity to try to get a smooth, human readable target display over time.
+Experiment with parameters such as track drop time and target acquiring sensitivity to try to get a smooth, human readable target display over time. 
+
+A good first thing to look at is how the tracking algorithm should determent which track is the best target. Right now we use number of hits but we have found that this data is not too reliable and a better approach could instead be to use the total time that the two intersecting vectors have been alive for. This could reduce the risk for the tracker to lock on noise and reflections. To test this start by changing what the target_handler saves in the Targets.txt file and then create some python script to simulate this.
 
 # Target Handler and Triangulation
-Currently, the triangulation is only active for establishing a position based on two incoming vectors. Meaning it can only take two FPGAs into consideration and is dependent on different hard coded values, see [example](https://github.com/acoustic-warfare/beamforming-lk/wiki/Continue-developing-acoustic-warfare#target_handler). Further development is needed to expand and generalize the functionality.
+Currently, the triangulation is only active for establishing a position based on two incoming vectors. Meaning it can only take two FPGAs into consideration and is dependent on different hard coded values, see [example](https://github.com/acoustic-warfare/beamforming-lk/wiki/Continue-developing-acoustic-warfare#target_handler). Further development is needed to expand and generalize the functionality. Best case is to be able to multiple arrays in more patterns than a line ex. have 4 arrays in a square pattern to get a good resolution in both x and y axis. When having more than 2 arrays the linear algebra gets a lot more complicated since a intersection can both be between 2 and 3 vectors creating some intersections that are more reliable since they are for more than 2 arrays. If there are 3 arrays that are working properly the tracking should get a lot better since we can get a better understanding on which data is good. 
 
 # WARA PS
 For further developments regarding the WARA PS integration of the project, read [WARA PS Integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration#further-development).
