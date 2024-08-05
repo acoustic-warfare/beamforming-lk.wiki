@@ -10,7 +10,7 @@ A good first thing to look at is how the tracking algorithm should determine whi
 # DSP 
 * Isotropic angle compensation
 
-# Target Handler and Triangulation
+# Target Handler, Triangulation and Tracking
 Currently, the triangulation is only active for establishing a position based on two incoming vectors. Meaning it can only take two FPGAs into consideration and is dependent on different hard coded values, see [example](https://github.com/acoustic-warfare/beamforming-lk/wiki/Continue-developing-acoustic-warfare#target_handler). Further development is needed to expand and generalize the functionality. Best case is to be able to multiple arrays in more patterns than a line ex. have 4 arrays in a square pattern to get a good resolution in both x and y axes. When having more than 2 arrays the linear algebra gets a lot more complicated since an intersection can be between 2, 3 or more vectors, creating some intersections that are more reliable since they involve more than 2 arrays. If there are 3 arrays that are working properly the tracking should get a lot better since we can get a better understanding on which data is good. 
 
 # WARA PS
