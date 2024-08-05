@@ -50,10 +50,12 @@ The AWPU also sets up visual heatmaps representing the processed audio data.
 `aw_processing_unit.cpp` also controls antenna calibration, which means the audio data gets compensations to even it out based on power levels. Remember that the correction is only valid for what is in the buffers this is not an absolute measure and should be used accordingly.
 
 ### `dsp/`
+Digital signal processing.
 
-The subdirectory dsp contains the classes and methods that beamform. MIMO for example, sweeps across different angles and beamforms in that direction. The subdirectory also contains algorithms that aim to find local peaks like PSO and gradient_ascend. 
+The subdirectory dsp contains the classes and methods that beamform, MIMO for example, sweeps across different angles and beamforms in that direction. The subdirectory also contains algorithms that aim to find local peaks like PSO and gradient_ascend. 
 
-There are two main goals with the filters used right now, one is to delay the signal with as high definition as possible and the other is to try to isolate the frequencies of interest. The delay filters are windowed sinc fractional delay filters which can be read about here https://www.dsprelated.com/showarticle/1327.php . The filters are designed to be used in real time, which limits how computationally expensive they can be. One thing to keep in mind regarding the filters is that the phase of the signals are what is making beamforming possible, therefore our implementation only includes FIR filters as of now to ensure linear phase. See the page Future developments, issues for ideas to further develop the DSP.
+The project also provides filters that can be used with the audio processing. There are two main goals with the filters used right now, one is to delay the signal with as high definition as possible and the other is to try to isolate the frequencies of interest. The delay filters are windowed sinc fractional delay filters which can be read about here https://www.dsprelated.com/showarticle/1327.php . The filters are designed to be used in real time, which limits how computationally expensive they can be. One thing to keep in mind regarding the filters is that the phase of the signals are what is making beamforming possible, therefore our implementation only includes FIR filters as of now to ensure linear phase. See the page Future developments, issues for ideas to further develop the DSP.
+
 
 ### `fpga/` 
 The fpga subdirectory contains all communication with the arrays and its incoming data.
