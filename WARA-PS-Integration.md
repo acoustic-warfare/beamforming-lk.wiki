@@ -7,13 +7,17 @@ Acoustic Warfare/Ljudkriget has a built-in WARA PS integration via the [MQTT Age
 
 The WARA PS part of the project is built into the AW Control Unit and requires the following libraries + hardware to run:
 
+PS. If you are running the Docker container of this repo (beamforming-lk) project, all MQTT agent and GPS prerequisites will be automatically up. 
+
+PPS. The audio processing and heatmap representation is able to run even without WARA PS credentials or prerequsites. 
+
 ### GPS
 A GPS Dongle and the [GPSD](https://gpsd.io/) C++ library is required to get the current long/lat coordinates. See the [install](https://gpsd.io/#install) part of their documentation for setup instructions.
 
 ### MQTT Agent
-See the agent [github repo](https://github.com/acoustic-warfare/WARA-PS-MQTT-Agent) for installation instructions.
+See the agent [github repo](https://github.com/acoustic-warfare/WARA-PS-MQTT-Agent) for installation instructions. 
 
-To be able to connect with the agent, supply the correct MQTT Address, username and password via `.env`  or other means (don't push them to github!) and start the client.
+To be able to connect with the agent, supply the correct MQTT Address, username and password via `.env` (MQTT_USERNAME + MQTT_PASSWORD) or other means (don't push them to github!) and start the client. 
 
 If the agent manages to connect to WARA PS it should automatically start publishing the gps data via MQTT and display as an agent in the [WARA PS Arena](https://2022.arena.waraps.org/)
 
