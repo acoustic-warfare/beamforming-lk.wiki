@@ -4,6 +4,7 @@ Here are some tips and tricks for future developers of acoustic warfare.
 ### WaraPS
 If relevant, continue reading about [WaraPS integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration).
 
+
 # Directory structure
 * `boot/`: Contains boot-related files for booting the FPGAs, including Docker configurations and TFTP files.
 * `CMakeFiles/`: Auto-generated files by CMake.
@@ -16,14 +17,14 @@ If relevant, continue reading about [WaraPS integration](https://github.com/acou
 * `tests/`: Unit tests and test scripts for the project **- not active.**
 * `udp/`: Contains UDP-related files, including recorded data and scripts.
 
-## Src subdirectories
 
-### `algorithms/`
+## Src subdirectories
 
 ### `audio/`
 `audio_wrapper.cpp` manages real time audio playing as well as MP3 and Wav recording. With Port Audio and the `audioCallback()` function reads the incoming audio data from the pipeline and writes it output buffers where Pulse Audio (and ALSA) plays the sound on your computer. The second output buffer is used by the MP3 and Wav file encoders to fill them. 
 
 If you are running the Docker container all configurations to the audio hardware for your computer should be set up. If issues arise where no sound plays or the audio sounds like a robot, you might need to adjust the `daemon.conf` and/or replacing your `etc/pulse/daemon.conf` with settings supporting your machine. `default-sample-rate = 48828` should always set as this is the sampling frequency of the arrays.
+
 
 ### `aw_control_unit/`
 Acoustic Warfare Control Unit.
@@ -32,21 +33,21 @@ The AWCU is a high-level (in the abstraction sense, it's not very complex) contr
 
 To run the unit, simply create a new `AWControlUnit` object and call `awcu.Start()`.
 
-#### WARA PS Integration
-Optionally, the AWCU supports WARA PS MQTT Integration, see [the wiki page](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration) for more info.
+
 
 #### Triangulation
-The AWCU Uses a `TargetHandler` to triangulate and track possible targets using a basic [track algorithm.](https://en.wikipedia.org/wiki/Track_algorithm#Non-Doppler) The `TargetHandler` can both display tracking info in the terminal and as a standalone WARA PS Agent. See `src/target_handler/target_handler.cpp` and `src/target_handler/triangulate.cpp` for more information about the triangulation process.
-
 The control unit is the bridge, controller, of the audio processing (more described under aw_processing_unit) and the WaraPS/GPS system. It creates a WaraPS client and connects a GPS to enable data publishing, which occurs in its own thread. It also creates and starts processing units which begin the data gathering and audio processing, as well as begin audio recording for the sound player.
 
 It continues running until 'q' is pressed on the drawn heatmap.  
 
+
 ### `aw_processing_unit/`
 Acoustic Warfare Processing Unit.
 
+
 ### `dsp/`
 Digital Signal Processing.
+
 
 ### `fpga/` 
 The fpga subdirectory contains all communication with the arrays and its incoming data.
@@ -66,11 +67,19 @@ typedef struct __attribute__((__packed__)) _msg {
 
 `streams.hpp` is the ring buffer manager. 
 
+
 ### `geometry/`
 The `geometry` sub directory contains utilities regarding manipulation of coordinates and arrays. It also contains a Kalman filter to predict the state.
 
+
 ### `target_handler/`
 Multi-fpga source triangulation and WARA PS-communication and rendering of located position.
+
+The AWCU Uses a `TargetHandler` to triangulate and track possible targets using a basic [track algorithm.](https://en.wikipedia.org/wiki/Track_algorithm#Non-Doppler) The `TargetHandler` can both display tracking info in the terminal and as a standalone WARA PS Agent. 
+
+targethandler.cpp and triangulate.cpp takes **two** active AWPUs as inputs and classifies the targets provided. A triangulation is performed on the computed angles of the incoming audio relative the array to estimate a lat/lng/alt position of the incoming audio data.
+
+
 
 ## Basic flowchart
 <p align="center">
