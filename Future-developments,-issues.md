@@ -10,3 +10,11 @@ Currently, the triangulation is only active for establishing a position based on
 
 # WARA PS
 For further developments regarding the WARA PS integration of the project, read [WARA PS Integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration#further-development).
+
+# DSP
+One of the main challenges in the signal processing is how to handle reflections. If there were a method to discern what "sources" are likely reflections (emitted from the same source), a thought user would get a much clearer picture of the surrounding environment. As of writing this, a method based on the cross correlation between two signals as well as an FFT-based method is being explored. Though it may be computationally expensive and hard to execute in real time, assuming the relation between a source and a reflection (or vice versa) is x[n] = y[n-M], a smart method to estimate their similarity seems doable in real time. 
+
+Another interesting feature to consider implementing would be to try and classify sources. A quick google on audio classification shows that there have been a surge in ML Audio classification to try and detect drones only using the sound they emit. This in combination with tracking would be very impressive, though probably quite challenging to implement. 
+
+Another challenge in signal processing (which I am not sure is doable) would be to have analog filters before the FPGA-sampling. This would solve the problem of aliasing and would aid the overall filtering of the incoming signals.   
+ 
