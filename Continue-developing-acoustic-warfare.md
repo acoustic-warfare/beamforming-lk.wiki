@@ -1,12 +1,7 @@
 Here are some tips and tricks for future developers of acoustic warfare. 
 
 # Extra set up
-
-# WaraPS
-Add an environment file with the WaraPS credentials (MQTT_USERNAME + MQTT_PASSWORD), which is needed for `aw_control_unit` to create a connection to the API. 
-
-The audio processing and heatmap representation is able to run even without these credentials. 
-
+### WaraPS
 If relevant, continue reading about [WaraPS integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration).
 
 # Directory structure
