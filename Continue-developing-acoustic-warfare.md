@@ -76,7 +76,7 @@ Multi-fpga source triangulation and WARA PS-communication and rendering of locat
 
 The AWCU Uses a `TargetHandler` to triangulate and track possible targets using a basic [track algorithm.](https://en.wikipedia.org/wiki/Track_algorithm#Non-Doppler) The `TargetHandler` can both display tracking info in the terminal and as a standalone WARA PS Agent. 
 
-targethandler.cpp and triangulate.cpp takes **two** active AWPUs as inputs and classifies the targets provided. A triangulation is performed on the computed angles of the incoming audio relative the array to estimate a lat/lng/alt position of the incoming audio data.
+`targethandler.cpp` and `triangulate.cpp` takes **two** active AWPUs as inputs and classifies the targets provided. A triangulation is performed on the computed angles of the incoming audio relative the array to estimate a lat/lng/alt position of the incoming audio data.
 
 When adding and starting AWPUs to the targetHandler (currently line 44-46 in `src/aw_control_unit.cpp`),
 ```cpp
