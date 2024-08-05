@@ -8,16 +8,20 @@ Experiment with parameters such as track drop time and target acquiring sensitiv
 A good first thing to look at is how the tracking algorithm should determine which track is the best target. Right now we use number of hits but we have found that this data is not too reliable and a better approach could instead be to use the total time that the two intersecting vectors have been alive for. This could reduce the risk of the tracker locking on noise and reflections. To test this start by changing what the target_handler saves in the Targets.txt file and then create some python script to simulate this.
 
 # DSP 
-* Isotropic angle compensation
+* TODO: Isotropic angle compensation
+
+One of the main challenges in the signal processing is how to handle reflections. If there were a method to discern what "sources" are likely reflections (emitted from the same source), a thought user would get a much clearer picture of the surrounding environment. As of writing this, a method based on the cross correlation between two signals as well as an FFT-based method is being explored. Though it may be computationally expensive and hard to execute in real time, assuming the relation between a source and a reflection (or vice versa) is x[n] = y[n-M], a smart method to estimate their similarity seems doable in real time. 
+
+Another interesting feature to consider implementing would be to try and classify sources. A quick google on audio classification shows that there have been a surge in ML Audio classification to try and detect drones only using the sound they emit. This in combination with tracking would be very impressive, though probably quite challenging to implement. 
 
 # Target Handler, Triangulation and Tracking
-Currently, the triangulation is only active for establishing a position based on two incoming vectors. Meaning it can only take two FPGAs into consideration and is dependent on different hard coded values, see [example](https://github.com/acoustic-warfare/beamforming-lk/wiki/Continue-developing-acoustic-warfare#target_handler). Further development is needed to expand and generalize the functionality. Best case is to be able to multiple arrays in more patterns than a line ex. have 4 arrays in a square pattern to get a good resolution in both x and y axes. When having more than 2 arrays the linear algebra gets a lot more complicated since an intersection can be between 2, 3 or more vectors, creating some intersections that are more reliable since they involve more than 2 arrays. If there are 3 arrays that are working properly the tracking should get a lot better since we can get a better understanding on which data is good. 
+Currently, the triangulation is only active for establishing a position based on two incoming vectors. Meaning it can only take two FPGAs into consideration and is dependent on different hard coded values, see [example](https://github.com/acoustic-warfare/beamforming-lk/wiki/Continue-developing-acoustic-warfare#target_handler). Further development is needed to expand and generalize the functionality. Best case is to be able to have multiple arrays in more patterns than a line, for example. have 4 arrays in a square pattern to get a good resolution in both x and y axes. When having more than 2 arrays the linear algebra gets a lot more complicated since an intersection can be between 2, 3 or more vectors, creating some intersections that are more reliable since they involve more than 2 arrays. If there are 3 arrays that are working properly the tracking should get a lot better since we can get a better understanding on which data is good. 
+
+To clarify:
+TODO - images!
 
 # WARA PS
 For further developments regarding the WARA PS integration of the project, read [WARA PS Integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration#further-development).
 
-# DSP
-One of the main challenges in the signal processing is how to handle reflections. If there were a method to discern what "sources" are likely reflections (emitted from the same source), a thought user would get a much clearer picture of the surrounding environment. As of writing this, a method based on the cross correlation between two signals as well as an FFT-based method is being explored. Though it may be computationally expensive and hard to execute in real time, assuming the relation between a source and a reflection (or vice versa) is x[n] = y[n-M], a smart method to estimate their similarity seems doable in real time. 
 
-Another interesting feature to consider implementing would be to try and classify sources. A quick google on audio classification shows that there have been a surge in ML Audio classification to try and detect drones only using the sound they emit. This in combination with tracking would be very impressive, though probably quite challenging to implement. 
  
