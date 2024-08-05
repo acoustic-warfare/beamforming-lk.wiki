@@ -46,6 +46,16 @@ If you are running the Docker container all configurations to the audio hardware
 ### `aw_control_unit/`
 Acoustic Warfare Control Unit.
 
+The AWCU is a high-level (in the abstraction sense, it's not very complex) control unit able to handle multiple AWPUS (AW Processing Units) simultaneously and processing their data for triangulation and visualization.
+
+To run the unit, simply create a new `AWControlUnit` object and call `awcu.Start()`.
+
+#### WARA PS Integration
+Optionally, the AWCU supports WARA PS MQTT Integration, see [the wiki page](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration) for more info.
+
+#### Triangulation
+The AWCU Uses a `TargetHandler` to triangulate and track possible targets using a basic [track algorithm.](https://en.wikipedia.org/wiki/Track_algorithm#Non-Doppler) The `TargetHandler` can both display tracking info in the terminal and as a standalone WARA PS Agent. See `src/target_handler/target_handler.cpp` and `src/target_handler/triangulate.cpp` for more information about the triangulation process.
+
 The control unit is the bridge, controller, of the audio processing (more described under aw_processing_unit) and the WaraPS/GPS system. It creates a WaraPS client and connects a GPS to enable data publishing, which occurs in its own thread. It also creates and starts processing units which begin the data gathering and audio processing, as well as begin audio recording for the sound player.
 
 It continues running until 'q' is pressed on the drawn heatmap.  
