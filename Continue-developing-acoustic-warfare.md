@@ -74,7 +74,7 @@ Multi-fpga source triangulation and WARA PS-communication and rendering of locat
 
 ## Basic flowchart
 <p align="center">
-  <img width="800" height="400" src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/general_bf_flowchart.png">
+  <img width="800" height="380" src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/general_bf_flowchart.png">
 </p>  
 
 # Sampling
