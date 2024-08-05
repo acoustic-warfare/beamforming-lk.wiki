@@ -33,13 +33,12 @@ The AWCU is a high-level (in the abstraction sense, it's not very complex) contr
 
 To run the unit, simply create a new `AWControlUnit` object and call `awcu.Start()`.
 
-
-
-#### Triangulation
 The control unit is the bridge, controller, of the audio processing (more described under aw_processing_unit) and the WaraPS/GPS system. It creates a WaraPS client and connects a GPS to enable data publishing, which occurs in its own thread. It also creates and starts processing units which begin the data gathering and audio processing, as well as begin audio recording for the sound player.
 
 It continues running until 'q' is pressed on the drawn heatmap.  
 
+#### WARA PS Integration
+Optionally, the AWCU supports WARA PS MQTT Integration, see [the wiki page](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration) for more info.
 
 ### `aw_processing_unit/`
 Acoustic Warfare Processing Unit.
@@ -79,6 +78,13 @@ The AWCU Uses a `TargetHandler` to triangulate and track possible targets using 
 
 targethandler.cpp and triangulate.cpp takes **two** active AWPUs as inputs and classifies the targets provided. A triangulation is performed on the computed angles of the incoming audio relative the array to estimate a lat/lng/alt position of the incoming audio data.
 
+When adding and starting AWPUs to the targetHandler (currently line 44-46 in `src/aw_control_unit.cpp`),
+```cpp
+targetHandler_.AddAWPU(&awpu1, {1, 0, 0})//1 = Distance of arrays relative GPS dongle, IMPORTANT!
+            .AddAWPU(&awpu2, {-1, 0, 0})     //-1 = Distance of arrays relative GPS dongle, IMPORTANT!
+            .Start();
+```
+the second argument contains the arrays position relative the GPS dongle. It's currently set to {1, 0, 0} for awpu1 and {-1, 0, 0} for awpu 2. This means the first array is positioned 1 meter to the right of the GPS and the second array is 1 meter to the left. 
 
 
 ## Basic flowchart
