@@ -58,6 +58,8 @@ The project also provides filters that can be used with the audio processing. Th
 
 
 ### `fpga/` 
+Field Programmable Gate Array.
+
 The fpga subdirectory contains all communication with the arrays and its incoming data.
 
 `receiver.cpp` sets and binds a port for the incoming UPD packets. It's important that the port nr sent from the FPGA is identical to what is bound in the receiver. The port nr from the FPGA depends on the set ID of it. Read more about how to set the ID in the [FPGA-sampling](https://github.com/acoustic-warfare/FPGA-sampling/wiki/User-Manual#connecting-the-hardware) repo, in short: IDs 0-3 corresponds to port 21875-78. `receiver.cpp` also handles the continuous receiving of messages (UDP packets) and sets them into a `message` struct, consisting of all data received:
