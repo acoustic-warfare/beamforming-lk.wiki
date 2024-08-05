@@ -80,6 +80,11 @@ The `geometry` sub directory contains utilities regarding manipulation of coordi
 ### `target_handler/`
 Multi-fpga source triangulation and WARA PS-communication and rendering of located position.
 
+## Basic flowchart
+<p align="center">
+  <img width="800" height="400" src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/general_bf_flowchart.png">
+</p>  
+
 # Sampling
 If you need to edit the sampling of audio data, continue the development from the [FPGA-sampling](https://github.com/acoustic-warfare/FPGA-sampling) repo.
 
