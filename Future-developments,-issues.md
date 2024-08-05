@@ -16,5 +16,5 @@ One of the main challenges in the signal processing is how to handle reflections
 
 Another interesting feature to consider implementing would be to try and classify sources. A quick google on audio classification shows that there have been a surge in ML Audio classification to try and detect drones only using the sound they emit. This in combination with tracking would be very impressive, though probably quite challenging to implement. 
 
-Another challenge in signal processing (which I am not sure is doable) would be to have analog filters before the FPGA-sampling. This would solve the problem of aliasing and would aid the overall filtering of the incoming signals.   
+Another challenge in signal processing (which I am not sure is doable) would be to have analog filters before the FPGA-sampling. This would solve the problem of aliasing and would aid the overall filtering of the incoming signals. Though it is hard to know how much aliasing is causing problems, or if it's a good thing for beamforming.  
  
