@@ -45,8 +45,7 @@ Acoustic Warfare Processing Unit.
 
 
 ### `dsp/`
-Digital Signal Processing.
-
+There are two main goals with the filters used right now, one is to delay the signal with as high definition as possible and the other is to try to isolate the frequencies of interest. The delay filters are windowed sinc fractional delay filters which can be read about here https://www.dsprelated.com/showarticle/1327.php . The filters are designed to be used in real time, which limits how computationally expensive they can be. One thing to keep in mind regarding the filters is that the phase of the signals are what is making beamforming possible, therefore our implementation only includes FIR filters as of now to ensure linear phase. See the page Future developments, issues for ideas to further develop the DSP.
 
 ### `fpga/` 
 The fpga subdirectory contains all communication with the arrays and its incoming data.
