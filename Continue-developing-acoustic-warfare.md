@@ -80,7 +80,7 @@ targethandler.cpp and triangulate.cpp takes **two** active AWPUs as inputs and c
 
 When adding and starting AWPUs to the targetHandler (currently line 44-46 in `src/aw_control_unit.cpp`),
 ```cpp
-targetHandler_.AddAWPU(&awpu1, {1, 0, 0})//1 = Distance of arrays relative GPS dongle, IMPORTANT!
+targetHandler_.AddAWPU(&awpu1, {1, 0, 0})    //1 = Distance of arrays relative GPS dongle, IMPORTANT!
             .AddAWPU(&awpu2, {-1, 0, 0})     //-1 = Distance of arrays relative GPS dongle, IMPORTANT!
             .Start();
 ```
