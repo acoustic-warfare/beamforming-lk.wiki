@@ -1,4 +1,4 @@
-Here are some tips good sources!
+Here are some tips and good sources!
 
 # General
 ### Swap space
