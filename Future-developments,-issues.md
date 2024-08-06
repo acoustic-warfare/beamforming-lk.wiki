@@ -18,7 +18,12 @@ Another interesting feature to consider implementing would be to try and classif
 Currently, the triangulation is only active for establishing a position based on two incoming vectors. Meaning it can only take two FPGAs into consideration and is dependent on different hard coded values, see [example](https://github.com/acoustic-warfare/beamforming-lk/wiki/Continue-developing-acoustic-warfare#target_handler). Further development is needed to expand and generalize the functionality. Best case is to be able to have multiple arrays in more patterns than a line, for example. have 4 arrays in a square pattern to get a good resolution in both x and y axes. When having more than 2 arrays the linear algebra gets a lot more complicated since an intersection can be between 2, 3 or more vectors, creating some intersections that are more reliable since they involve more than 2 arrays. If there are 3 arrays that are working properly the tracking should get a lot better since we can get a better understanding on which data is good. 
 
 To clarify:
-TODO - images!
+4 arrays could be used in both a square pattern and all on a line like this:
+Square pattern             |  All on a line
+:-------------------------:|:-------------------------:
+![](https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4_arrays_triangulate_square.png)  |  ![](https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4_arrays_triangulate_line.png)
+All arrays on a line will give better resolution in the horizontal direction while the square pattern gives equal resolution in the horizontal and vertical direction. 
+
 
 # WARA PS
 For further developments regarding the WARA PS integration of the project, read [WARA PS Integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration#further-development).
