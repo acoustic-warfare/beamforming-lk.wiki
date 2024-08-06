@@ -21,7 +21,9 @@ To clarify:
 4 arrays could be used in both a square pattern and all on a line like this:
 Square pattern             |  All on a line
 :-------------------------:|:-------------------------:
-![](https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4_arrays_triangulate_square.png)  |  ![](https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4_arrays_triangulate_line.png)
+<img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4_arrays_triangulate_square.png" width=60% height=60%> | <img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4_arrays_triangulate_line.png" width=60% height=60%>
+
+
 All arrays on a line will give better resolution in the horizontal direction while the square pattern gives equal resolution in the horizontal and vertical direction. 
 
 
