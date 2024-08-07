@@ -79,6 +79,43 @@ Build the program
     make
 
 # Running the project
+The project is run with:
+```
+./beamformer
+```
+but needs to be run with arguments to configure crucial parameters. 
+
+To see the possible arguments `./beamformer -h`
+
+```
+Usage: ./beamformer [--help] [--version] [--camera VAR] [--ip-address VAR] [--audio VAR] [--mimo] [--record] [--mimo-res VAR] [--tracking] [--verbose] [--fov VAR] [--fps] [--logo] [--debug] [--port VAR]... [--wara-ps]
+
+Optional arguments:
+  -h, --help     shows help message and exits 
+  -v, --version  prints version information and exits 
+  --camera       Camera option, default is false [nargs=0..1] [default: "false"]
+  --ip-address   IP address [nargs=0..1] [default: "10.0.0.1"]
+  --audio        Audio option, port nr [nargs=0..1] [default: 0]
+  --mimo         MIMO option 
+  --record       Record option 
+  --mimo-res     MIMO Resolution [nargs=0..1] [default: 100]
+  --tracking     Tracking option 
+  --verbose      Program output 
+  --fov          Field of view [nargs=0..1] [default: 180]
+  --fps          Program FPS 
+  --logo         Use logo 
+  --debug        Debug mode 
+  --port         PORT numbers [may be repeated]
+  --wara-ps      Use WARA PS 
+```
+
+## Example runs
+The following command will run the MIMO algorithm and overlay the tracking (gradient ascend). It has two FPGAS connected which has the port nrs 21876 and 21875. It will also play the realtime audio from the FPGA with the port 21875 (as well as save the sound as files).
+```
+./beamformer --mimo --tracking --port 21876 --port 21875 --audio 21875
+```
+The order of the ports should reflect the order of the arrays/FPGAs.
+
 
 # Usage
 ## Offline usage 
