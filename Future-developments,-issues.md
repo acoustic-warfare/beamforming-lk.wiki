@@ -26,6 +26,13 @@ Square pattern             |  All on a line
 
 All arrays on a line will give better resolution in the horizontal direction while the square pattern gives equal resolution in the horizontal and vertical direction. 
 
+# Audio
+
+### General
+Currently the Audio is not working reliably. It seems to only work on certain computers and can be hardware dependent. I could be because of machine specific configurations for the audio devices that need to be adjusted (more than daemon.conf).
+
+### MISO
+The audio playback with the MISO algorithm can be improved. The audio does not sound as good as only running playback, meaning running with argument `--audio 21875` sound better than running the MISO `--miso --audio 21875`. I probably occurs when transferring the data from the algorithm to the audio hardware, but needs to be investigated further.
 
 # WARA PS
 For further developments regarding the WARA PS integration of the project, read [WARA PS Integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration#further-development).
