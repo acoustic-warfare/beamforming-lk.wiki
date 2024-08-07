@@ -88,7 +88,7 @@ but needs to be run with arguments to configure crucial parameters.
 To see the possible arguments `./beamformer -h`
 
 ```
-Usage: ./beamformer [--help] [--version] [--camera VAR] [--ip-address VAR] [--audio VAR] [--mimo] [--record] [--mimo-res VAR] [--tracking] [--verbose] [--fov VAR] [--fps] [--logo] [--debug] [--port VAR]... [--wara-ps]
+Usage: ./beamformer [--help] [--version] [--camera VAR] [--ip-address VAR] [--audio VAR] [--mimo] [--record] [--mimo-res VAR] [--tracking] [--verbose] [--fov VAR] [--fps] [--logo] [--debug] [--port VAR]... [--wara-ps] [--miso]
 
 Optional arguments:
   -h, --help     shows help message and exits 
@@ -107,6 +107,7 @@ Optional arguments:
   --debug        Debug mode 
   --port         PORT numbers [may be repeated]
   --wara-ps      Use WARA PS 
+  --miso         MISO Mode, needs to be combined with --audio 'portnr' 
 ```
 
 ## Example runs
