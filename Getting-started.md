@@ -116,6 +116,11 @@ The following command will run the MIMO algorithm and overlay the tracking (grad
 ```
 The order of the ports should reflect the order of the arrays/FPGAs.
 
+## Recordning
+Press 'r' on the heatmap to start recording it. Press 'r' aging to end it. 
+
+## Exiting
+Press 'q' on the heatmap to exit the program.
 
 # Usage
 ## Offline usage 
