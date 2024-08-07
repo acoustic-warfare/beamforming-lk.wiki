@@ -4,6 +4,72 @@ Here are some tips and tricks for future developers of acoustic warfare.
 ### WaraPS
 If relevant, continue reading about [WaraPS integration](https://github.com/acoustic-warfare/beamforming-lk/wiki/WARA-PS-Integration).
 
+### Beamformer flags
+When running ./beamformer certain flags need to be added. This section will describe a bit about important combinations and purposes. 
+
+```
+Usage: ./beamformer [--help] [--version] [--camera VAR] [--ip-address VAR] [--audio VAR] [--mimo] [--record] [--mimo-res VAR] [--tracking] [--verbose] [--fov VAR] [--fps] [--logo] [--debug] [--port VAR]... [--wara-ps] [--miso]
+
+Optional arguments:
+  -h, --help     shows help message and exits 
+  -v, --version  prints version information and exits 
+  --camera       Camera option, default is false [nargs=0..1] [default: "false"]
+  --ip-address   IP address [nargs=0..1] [default: "10.0.0.1"]
+  --audio        Audio option, port nr [nargs=0..1] [default: 0]
+  --mimo         MIMO option 
+  --mimo-res     MIMO Resolution [nargs=0..1] [default: 100]
+  --tracking     Tracking option 
+  --verbose      Program output 
+  --fov          Field of view [nargs=0..1] [default: 180]
+  --fps          Program FPS 
+  --logo         Use logo 
+  --debug        Debug mode 
+  --port         PORT numbers [may be repeated]
+  --wara-ps      Use WARA PS 
+  --miso         MISO Mode, needs to be combined with --audio 'portnr' 
+```
+
+#### --camera
+A camera is run by describing where the camera hardware is connected on the machine. Its usually /dev/videoX where X is a number. Acoustic Warfare should have access to a USB attachable camera.
+ 
+=> `--camera /dev/video0`
+
+#### --ip-address
+The IP address for the receiving machine. Default is set to 10.0.0.1 which can be set in your machine's wired settings, read more [here](https://github.com/acoustic-warfare/beamforming-lk/wiki/Tips-for-developers#offline-usage). Meaning if you are ok with running IP 10.0.0.1 the the flag --ip-address does not need to be added, otherwise --ip-address 127.0.0.1, for example.
+
+#### --audio
+The audio flag lets you play realtime audio and record audio files (MP3 and Wav). It needs to be accompanied with a port number to establish from which awpu data to play sound from. The program can only have one audio output.
+
+=> `--audio 21875`
+
+#### --mimo, --tracking, --miso
+Add the specific flags depending on what you which algorithms you want to run. All can be run simultaneously as well as independent. The miso flag needs to be followed by the audio flag and a port nr, to only have one output.
+
+=> `--miso --audio 21875`
+
+If wished the mimo-res flag can be used to change the resolution for the MIMO, the default is 100.
+
+=> `--mimo --mimo-res 200`
+
+#### --fov
+The field of view flag can be changed if wished, default is 180 degrees (all in front of the arrays). If 180 degrees is desired nothing needs to be done, else:
+
+=> `--fov 63`
+
+#### --logo
+If you have a nice logo, add it to the build directory and add the flag. It will display at the top of the generated heatmap.
+
+#### --fps
+If wanting to see the computed frames per second, just add this flag.
+
+#### --port
+One of the most important flags. Need to be added to establish a connection with the arrays. Multiple ports can be added by having multiple flags. They should be added in the order of your physical setup. 
+
+=> `--port 21875 --port 21876`
+
+#### --wara-ps
+If you want to establish a connection to WARA PS with a GPS, add this flag. 
+
 
 # Directory structure
 * `boot/`: Contains boot-related files for booting the FPGAs, including Docker configurations and TFTP files.
