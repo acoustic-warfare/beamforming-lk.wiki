@@ -135,5 +135,3 @@ page which will generate a documentation page at `doc/html/index.html`
 
     make doc
 
-# Testing
-
