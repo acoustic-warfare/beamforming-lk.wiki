@@ -97,7 +97,6 @@ Optional arguments:
   --ip-address   IP address [nargs=0..1] [default: "10.0.0.1"]
   --audio        Audio option, port nr [nargs=0..1] [default: 0]
   --mimo         MIMO option 
-  --record       Record option 
   --mimo-res     MIMO Resolution [nargs=0..1] [default: 100]
   --tracking     Tracking option 
   --verbose      Program output 
