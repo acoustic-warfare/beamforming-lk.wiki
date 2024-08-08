@@ -26,7 +26,7 @@ Some .pcap recordings are available on the acoustic warfare google drive.
 
 4m_hover.pcap             |  4m_SideToSide.pcap        | frambakhög.pcap
 :-------------------------:|:-------------------------:|:-------------------------:
-<img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4m_hover.png"  width="30%" height="30%"> | <img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4m_SideToSide.png" width=30% height=30%> | <img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/frambakh%C3%B6g.png" width=30% height=30% >
+<img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4m_hover.png"  width="80%" height="80%"> | <img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4m_SideToSide.png" width=80% height=80%> | <img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/frambakh%C3%B6g.png" width=80% height=80% >
 
 # Docker & DNS
 Some issues have risen with using Docker and the Telia network. It seems as the DNS has its own life... 
