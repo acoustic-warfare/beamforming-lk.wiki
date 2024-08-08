@@ -46,6 +46,8 @@ By running the script `start.h` the prerequisites and Docker container are set u
 
     ./start.sh
 
+If you are encountering permission issues, ex. "permission denied while trying to connect to the Docker daemon socket at...", give docker some permissions: `sudo chmod 666 /var/run/docker.sock`
+
 ## Manual
 
 The project may also be compiled and executed inside a Docker environment manually. A working Docker installation is required and Docker without root privileges is recommended. You might also need to disconnect any ethernet cables if docker is unable to git clone during the setup. 
