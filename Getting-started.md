@@ -14,6 +14,8 @@ Download Docker using the [apt-repository](https://docs.docker.com/engine/instal
 ## Files
 For running with FPGAs and arrays live, `bitstream` file and `ps.elf` from [FPGA-sampling releases](https://github.com/acoustic-warfare/FPGA-sampling/releases) need to be downloaded and placed into `boot/tftp`. 
 
+The release we recommend (end of summer 2024) is [Distributed](https://github.com/acoustic-warfare/FPGA-sampling/releases/tag/v2.1).
+
 ## Realtime Kernel
 
 It is also good to have a realtime kernel. see https://ubuntu.com/pro.
