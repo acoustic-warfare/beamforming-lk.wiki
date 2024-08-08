@@ -43,9 +43,9 @@ The audio flag lets you play realtime audio and record audio files (MP3 and Wav)
 => `--audio 21875`
 
 #### --mimo, --tracking, --miso
-Add the specific flags depending on what you which algorithms you want to run. All can be run simultaneously as well as independent. The miso flag needs to be followed by the audio flag and a port nr, to only have one output.
+Add the specific flags depending on what you which algorithms you want to run. All can be run simultaneously as well as independent. The miso flag needs to be followed by the audio flag and a port nr, to only have one output.Its recommenced to run with the MIMO algorithm as well to understand where to interact.
 
-=> `--miso --audio 21875`
+=> `--mimo --miso --audio 21875`
 
 If wished the mimo-res flag can be used to change the resolution for the MIMO, the default is 100.
 
@@ -125,6 +125,7 @@ The subdirectory dsp contains the classes and methods that beamform, MIMO for ex
 #### TODO: MIMO 
 
 #### TODO: MISO
+When running the MISO algorithm (with the MIMO) you can interact with the heatmap. By pressing the audio sources the sound becomes clearer. When pressing on a non audio source the sound will seem fainter. This is the result of the MISO algorithm. 
 
 #### Filters
 The project also provides filters that can be used with the audio processing. There are two main goals with the filters used right now, one is to delay the signal with as high definition as possible and the other is to try to isolate the frequencies of interest. The delay filters are windowed sinc fractional delay filters which can be read about here https://www.dsprelated.com/showarticle/1327.php . The filters are designed to be used in real time, which limits how computationally expensive they can be. One thing to keep in mind regarding the filters is that the phase of the signals are what is making beamforming possible, therefore our implementation only includes FIR filters as of now to ensure linear phase. See the page Future developments, issues for ideas to further develop the DSP.
