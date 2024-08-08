@@ -63,7 +63,10 @@ The project may also be compiled and executed inside a Docker environment manual
 ### Local 
 If not wanting to use a Docker container, all prerequisites need to be fetched and downloaded manually. A hint of which packages and repos need to be installed can be seen in the [Dockerfile](https://github.com/acoustic-warfare/beamforming-lk/blob/main/Dockerfile).
 
-# Building the project
+# Building the project - Automatic
+The `./start.sh`script builds everything for you!
+
+# Building the project - Manual
 Create the required build directory
 
     mkdir build
