@@ -17,6 +17,19 @@ Set your wired settings with the IPv4 address 10.0.0.1, netmask 255.255.255.0 an
 
 Start the program as normal in one terminal window, in another start udpreplay and watch the magic unfold!
 
+# .pcap files
+Some .pcap recordings are available on the acoustic warfare google drive. 
+
+`4m_hover.pcap` Is a recording of a drone hovering four meters away from two FPGAs, each with one array. Its recorded in Studion with the latest implementation of acoustic warfare. Its recorded with the port 21875 to the left and 21876 to the right. See image.
+
+`4m_SideToSide.pcap` Is a recording of a drone flying side to side four meters away from two FPGAs, each with one array. Its recorded in Studion with the latest implementation of acoustic warfare. Its recorded with the port 21875 to the left and 21876 to the right. See image: 
+
+4m_hover.pcap             |  4m_SideToSide.pcap        | frambakhög.pcap
+:-------------------------:|:-------------------------:|:-------------------------:
+<img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4m_hover.png"  width="30%" height="30%"> | <img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/4m_SideToSide.png" width=30% height=30%> | <img src="https://github.com/acoustic-warfare/beamforming-lk/blob/main/media/frambakh%C3%B6g.png" width=30% height=30% |
+
+
+
 # Audio
 #### PA
 [Port Audio documentation](https://files.portaudio.com/docs/v19-doxydocs/index.html)
