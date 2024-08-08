@@ -71,3 +71,6 @@ connect(2) call to /dev/shm/jack-1000/default/jack_0 failed (err=No such file or
 attempt to connect to server failed
 ```
 Is normal and does not disturb the performance. It mostly concerns devices not in use for this project and can be configured away if wanted.
+
+# Camera
+If you don't find the external camera try finding it using mpv first. This can help locating the camera which then makes it able to be found by the beamformer. If the camera feed shows up when using mpv the camera works and should be found by the program. 
