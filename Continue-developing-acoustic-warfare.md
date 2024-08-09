@@ -120,7 +120,13 @@ Digital signal processing.
 
 The subdirectory dsp contains the classes and methods that beamform, MIMO for example, sweeps across different angles and beamforms in that direction. The subdirectory also contains algorithms that aim to find local peaks like PSO and gradient_ascend. 
 
-#### TODO: Tracking
+#### Detection
+The system utilizes delay and sum beamforming to search for signals. This sweeps across a spherical domain around each antenna array. Once detected based on a metric of amplitude, angle error and more the seeker dispatch a tracker for that search area and the seeker is moved elsewhere.
+
+To prevent seekers from congesting and convering in different areas, they are moved at regular intervals.
+
+#### Tracking
+Once a tracker has been dispatched to a search area, its initial search logic will remain however it will report further back in the signal chain. 
 
 #### TODO: MIMO 
 
