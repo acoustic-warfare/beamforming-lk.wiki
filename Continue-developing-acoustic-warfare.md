@@ -128,7 +128,8 @@ To prevent seekers from congesting and convering in different areas, they are mo
 #### Tracking
 Once a tracker has been dispatched to a search area, its initial search logic will remain however it will report further back in the signal chain. 
 
-#### TODO: MIMO 
+#### MIMO
+ 
 
 #### TODO: MISO
 When running the MISO algorithm (with the MIMO) you can interact with the heatmap. By pressing the audio sources the sound becomes clearer. When pressing on a non audio source the sound will seem fainter. This is the result of the MISO algorithm. 
